@@ -9,142 +9,171 @@
   <link rel="icon" href="heyjones.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Archivo+Black&display=swap">
   <style>
     :root {
       color-scheme: light dark;
       --bg: #fff;
       --fg: #000;
       --muted: #555;
-      --line: #ddd;
+      --on-fg-muted: #c4c4c4;
+      --line: #000;
       --display: "Archivo Black", "Arial Black", Impact, sans-serif;
+      --gap: clamp(4rem, 9vw, 7.5rem);
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #000;
         --fg: #fff;
         --muted: #aaa;
-        --line: #333;
+        --on-fg-muted: #444;
+        --line: #fff;
       }
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--fg);
-      font: 400 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font: 400 1.125rem/1.55 "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 44rem;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+      max-width: 76rem;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 3rem);
     }
+    h1, h2, h3, p, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    p + p { margin-top: 1rem; }
     a { color: inherit; text-underline-offset: 0.2em; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+    a:hover { text-decoration-thickness: 3px; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+    h1, h2, h3, .name { font-family: var(--display); font-weight: 400; }
+    h1 {
+      font-size: clamp(2.25rem, 8.4vw, 6.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    h2 {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    h3 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; }
 
     header {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem 1.5rem;
-      padding-top: 1.5rem;
-      padding-bottom: 1.5rem;
+      gap: 1rem;
+      padding-block: clamp(1.25rem, 3vw, 2.25rem);
     }
-    .name { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-weight: 400; font-size: 1.125rem; text-decoration: none; }
-    .name img { display: block; }
-    @media (prefers-color-scheme: dark) { .name img { filter: invert(1); } }
-
-    .hero { padding: 4rem 0 3rem; }
-    h1 {
-      margin: 0 0 1.25rem;
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(2.25rem, 8vw, 3.75rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-    .lede { margin: 0; font-size: 1.25rem; color: var(--muted); max-width: 34rem; }
-
-    .social { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; }
-    .social-link { display: block; width: 1.5rem; height: 1.5rem; }
+    .name { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 1.375rem; letter-spacing: -0.02em; text-decoration: none; }
+    .name img { display: block; width: 3rem; height: 3rem; }
+    .social { display: flex; margin-right: -0.625rem; }
+    .social-link { display: block; padding: 0.625rem; }
     .social-link:hover { opacity: 0.6; }
-    .social-icon { display: block; fill: currentColor; }
+    .social-icon { display: block; width: 1.5rem; height: 1.5rem; fill: currentColor; }
 
-    section { padding: 3rem 0; border-top: 1px solid var(--line); }
-    h2 {
-      margin: 0 0 2rem;
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(1.75rem, 6vw, 2.5rem);
-      line-height: 1;
-      letter-spacing: -0.01em;
-    }
-    h2::after {
-      content: "";
-      display: block;
-      width: 3rem;
-      height: 0.375rem;
-      margin-top: 0.75rem;
-      background: var(--fg);
-    }
-    h3 { margin: 0 0 0.25rem; font-size: 1.0625rem; }
-    p { margin: 0 0 1rem; }
-    p:last-child { margin-bottom: 0; }
-    .muted { color: var(--muted); }
-
-    .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
-    .list p { color: var(--muted); }
-
-    .badge {
-      display: inline-block;
-      margin-left: 0.5rem;
-      padding: 0.1em 0.6em;
-      border: 1px solid var(--fg);
-      border-radius: 99px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      vertical-align: 0.1em;
-      white-space: nowrap;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.7rem 1.25rem;
+    /* The logo's speech bubble, used once to open the page and once to close it. */
+    .bubble {
+      position: relative;
+      margin-bottom: calc(var(--gap) + clamp(1.5rem, 4vw, 3rem));
+      padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 5.5vw, 4.5rem);
+      border-radius: clamp(1.75rem, 5vw, 4rem);
       background: var(--fg);
       color: var(--bg);
-      border-radius: 6px;
+    }
+    .bubble::after {
+      content: "";
+      position: absolute;
+      top: calc(100% - 1px);
+      left: clamp(2.5rem, 8vw, 6.5rem);
+      width: clamp(3rem, 8vw, 6rem);
+      height: clamp(2.5rem, 6vw, 4.5rem);
+      background: inherit;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+    .bubble p { max-width: 38rem; margin-top: 1.75rem; font-size: clamp(1.125rem, 2vw, 1.375rem); line-height: 1.45; color: var(--on-fg-muted); }
+    .reply::after { left: auto; right: clamp(2.5rem, 8vw, 6.5rem); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+    .bubble .email {
+      display: inline-block;
+      margin-top: 2rem;
+      color: var(--bg);
+      font-family: var(--display);
+      font-size: clamp(1.25rem, 4.2vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-decoration-thickness: 0.08em;
+    }
+
+    .row {
+      display: grid;
+      gap: 2rem 3rem;
+      margin-top: var(--gap);
+    }
+    .items { display: grid; gap: 2.5rem 3rem; }
+    .items p { margin-top: 0.625rem; color: var(--muted); }
+    .intro { max-width: 40rem; font-size: 1.25rem; line-height: 1.5; }
+    .intro + .items { margin-top: 2.5rem; }
+    .soon {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.25rem 0.875rem;
+      border: 2px solid var(--line);
+      border-radius: 99px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .include { margin-top: 1.5rem; padding-left: 1.25rem; list-style: disc; color: var(--muted); }
+    .include li + li { margin-top: 0.25rem; }
+    .button {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.875rem 1.75rem;
+      border-radius: 99px;
+      background: var(--fg);
+      color: var(--bg);
       font-weight: 600;
       text-decoration: none;
     }
-    .button:hover { opacity: 0.8; }
+    .button:hover { text-decoration: underline; }
+    .reply { margin-top: var(--gap); margin-bottom: clamp(4rem, 9vw, 7rem); }
 
     footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.5rem 1.5rem;
-      padding-top: 2rem;
-      padding-bottom: 3rem;
-      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 1.5rem 3rem;
+      padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem);
       color: var(--muted);
-      font-size: 0.9375rem;
+      font-size: 1rem;
     }
+    footer h2 { color: var(--fg); font-size: 1.125rem; letter-spacing: -0.01em; }
+    footer p { max-width: 40rem; margin-top: 0.5rem; }
 
-    @media (max-width: 30rem) {
-      .hero { padding: 2.5rem 0 2rem; }
-      section { padding: 2.25rem 0; }
+    @media (max-width: 24rem) {
+      h1 { font-size: 1.875rem; }
+      .name { gap: 0.5rem; font-size: 1.125rem; white-space: nowrap; }
+      .name img { width: 2.5rem; height: 2.5rem; }
+      .social-link { padding-inline: 0.375rem; }
+      .social { margin-right: -0.375rem; }
+    }
+    @media (min-width: 40rem) {
+      .items { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 60rem) {
+      .row, footer { grid-template-columns: 1fr 2fr; }
+      footer > :first-child { order: 2; }
+      footer > :last-child { align-self: end; }
     }
   </style>
 </head>
 <body>
   <header class="wrap">
-    <a class="name" href="/"><img src="heyjones.png" alt="" width="32" height="32">Hey Jones!</a>
+    <a class="name" href="/"><img src="heyjones.png" alt="" width="48" height="48">Hey Jones!</a>
     <ul class="social">
         <li class="social-item">
           <a href="https://github.com/heyjones" class="social-link" aria-label="GitHub">
@@ -171,14 +200,14 @@
   </header>
 
   <main class="wrap">
-    <div class="hero">
-      <h1>Technology leadership, on your terms.</h1>
-      <p class="lede">I'm Chris Jones. I work with companies as a fractional CTO and technology consultant, and I build independent apps for iPhone, iPad, and Mac.</p>
-      </div>
+    <div class="bubble">
+      <h1>Technology leadership, on&nbsp;your&nbsp;terms.</h1>
+      <p>I'm Chris Jones. I work with companies as a fractional CTO and technology consultant, and I build independent apps for iPhone, iPad, and Mac.</p>
+    </div>
 
-    <section id="services">
+    <section class="row" id="services">
       <h2>Services</h2>
-      <ul class="list">
+      <ul class="items">
         <li>
           <h3>Fractional CTO</h3>
           <p>Senior technical leadership without the full-time hire. I join your team part-time to own technology strategy, architecture, hiring, and delivery, and to give founders and executives a technical partner they can rely on.</p>
@@ -198,41 +227,50 @@
       </ul>
     </section>
 
-    <section id="apps">
+    <section class="row" id="apps">
       <h2>Apps</h2>
-      <p>Alongside client work, I design and build my own apps for Apple platforms. The first releases are in development now.</p>
-      <ul class="list">
-        <li>
-          <h3>iPhone &amp; iPad apps <span class="badge">Coming soon</span></h3>
-          <p>Small, focused apps built natively for iOS and iPadOS. Details will be posted here as each app approaches release on the App Store.</p>
-        </li>
-        <li>
-          <h3>Mac apps <span class="badge">Coming soon</span></h3>
-          <p>Native utilities for macOS. Check back here for release announcements.</p>
-        </li>
-      </ul>
+      <div>
+        <p class="intro">Alongside client work, I design and build my own apps for Apple platforms. The first releases are in development now.</p>
+        <ul class="items">
+          <li>
+            <h3>iPhone &amp; iPad apps</h3>
+            <p>Small, focused apps built natively for iOS and iPadOS. Details will be posted here as each app approaches release on the App Store.</p>
+            <span class="soon">Coming soon</span>
+          </li>
+          <li>
+            <h3>Mac apps</h3>
+            <p>Native utilities for macOS. Check back here for release announcements.</p>
+            <span class="soon">Coming soon</span>
+          </li>
+        </ul>
+      </div>
     </section>
 
-    <section id="support">
+    <section class="row" id="support">
       <h2>App support</h2>
-      <p>If you've downloaded one of my apps and need help, this is the place. Email me and I'll get back to you personally.</p>
-      <p class="muted">To help me help you faster, please include the name of the app, the app version, your device model and OS version, and a short description of what happened. Screenshots are welcome. Feature requests and feedback are welcome too.</p>
-      <p><a class="button" href="mailto:chris@heyjones.com?subject=App%20support">Email support</a></p>
+      <div>
+        <p class="intro">If you've downloaded one of my apps and need help, this is the place. Email me and I'll get back to you personally. To help me sort it out faster, please include:</p>
+        <ul class="include">
+          <li>The name of the app and its version</li>
+          <li>Your device model and OS version</li>
+          <li>A short description of what happened, with screenshots if you have them</li>
+        </ul>
+        <a class="button" href="mailto:chris@heyjones.com?subject=App%20support">Email support</a>
+      </div>
     </section>
 
-    <section id="contact">
+    <section class="bubble reply" id="contact">
       <h2>Contact</h2>
       <p>Interested in working together, or have a question about an engagement? I'd like to hear about what you're building.</p>
-      <p><a href="mailto:chris@heyjones.com">chris@heyjones.com</a></p>
-    </section>
-
-    <section id="privacy">
-      <h2>Privacy</h2>
-      <p class="muted">This website does not use cookies, analytics, or tracking, and collects no personal information. Fonts are loaded from Google Fonts. If you email me, I use your message and address only to reply to you. Each app will have its own privacy policy published here when it is released.</p>
+      <a class="email" href="mailto:chris@heyjones.com">chris@heyjones.com</a>
     </section>
   </main>
 
   <footer class="wrap">
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <p>This website does not use cookies, analytics, or tracking, and collects no personal information. Fonts are loaded from Google Fonts. If you email me, I use your message and address only to reply to you. Each app will have its own privacy policy published here when it is released.</p>
+    </section>
     <span>&copy; <span id="year">2026</span> Hey Jones!</span>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
