@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Chris Jones — fractional CTO, technology consulting, and independent apps for iPhone, iPad, and Mac.">
-  <title>Chris Jones — Fractional CTO, Consulting &amp; Apps</title>
+  <meta name="description" content="Hey Jones! — fractional CTO, technology consulting, and independent apps for iPhone, iPad, and Mac.">
+  <title>Hey Jones! — Fractional CTO, Consulting &amp; Apps</title>
   <link rel="icon" href="heyjones.png" type="image/png">
   <style>
     :root {
@@ -44,13 +44,15 @@
     header {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.5rem 1.5rem;
       padding-top: 1.5rem;
       padding-bottom: 1.5rem;
     }
-    .name { font-weight: 700; text-decoration: none; }
+    .name { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; text-decoration: none; }
+    .name img { display: block; }
+    @media (prefers-color-scheme: dark) { .name img { filter: invert(1); } }
     nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
     nav a { color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--fg); }
@@ -127,7 +129,7 @@
 </head>
 <body>
   <header class="wrap">
-    <a class="name" href="/">Chris Jones</a>
+    <a class="name" href="/"><img src="heyjones.png" alt="" width="32" height="32">Hey Jones!</a>
     <nav aria-label="Sections">
       <a href="#services">Services</a>
       <a href="#apps">Apps</a>
@@ -199,7 +201,7 @@
   </main>
 
   <footer class="wrap">
-    <span>&copy; <span id="year">2026</span> Chris Jones</span>
+    <span>&copy; <span id="year">2026</span> Hey Jones!</span>
     <ul>
       <li><a href="https://github.com/heyjones">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/heyjones">LinkedIn</a></li>
