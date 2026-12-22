@@ -70,7 +70,7 @@
     }
     .lede { margin: 0; font-size: 1.25rem; color: var(--muted); max-width: 34rem; }
 
-    .social { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; gap: 1.25rem; }
+    .social { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; }
     .social-link { display: block; width: 1.5rem; height: 1.5rem; }
     .social-link:hover { opacity: 0.6; }
     .social-icon { display: block; fill: currentColor; }
@@ -83,7 +83,6 @@
       font-size: clamp(1.75rem, 6vw, 2.5rem);
       line-height: 1;
       letter-spacing: -0.01em;
-      text-transform: uppercase;
     }
     h2::after {
       content: "";
@@ -146,13 +145,7 @@
 <body>
   <header class="wrap">
     <a class="name" href="/"><img src="heyjones.png" alt="" width="32" height="32">Hey Jones!</a>
-  </header>
-
-  <main class="wrap">
-    <div class="hero">
-      <h1>Technology leadership, on your terms.</h1>
-      <p class="lede">I'm Chris Jones. I work with companies as a fractional CTO and technology consultant, and I build independent apps for iPhone, iPad, and Mac.</p>
-      <ul class="social">
+    <ul class="social">
         <li class="social-item">
           <a href="https://github.com/heyjones" class="social-link" aria-label="GitHub">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 1792" class="social-icon" aria-hidden="true">
@@ -175,7 +168,13 @@
           </a>
         </li>
       </ul>
-    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Technology leadership, on your terms.</h1>
+      <p class="lede">I'm Chris Jones. I work with companies as a fractional CTO and technology consultant, and I build independent apps for iPhone, iPad, and Mac.</p>
+      </div>
 
     <section id="services">
       <h2>Services</h2>
