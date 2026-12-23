@@ -90,6 +90,18 @@
     .items p { margin-top: 0.625rem; color: var(--muted); }
     .intro { max-width: 40rem; font-size: 1.25rem; line-height: 1.5; }
     .intro + .items { margin-top: 2.5rem; }
+    .app {
+      display: grid;
+      gap: 1.25rem 2rem;
+      margin-top: 2.5rem;
+    }
+    .app + .items { margin-top: 3.5rem; }
+    .app img { display: block; }
+    .app h3 { font-size: clamp(1.625rem, 3vw, 2rem); }
+    .app p { max-width: 38rem; margin-top: 0.75rem; color: var(--muted); }
+    .app .note { font-size: 1rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-block: 1.5rem; }
+    .actions .button { margin-top: 0; }
     .soon {
       display: inline-block;
       margin-top: 1rem;
@@ -130,6 +142,7 @@
       font-size: 1rem;
     }
     footer h2 { color: var(--fg); font-size: 1.125rem; letter-spacing: -0.01em; }
+    footer h3 { margin-top: 1.25rem; color: var(--fg); font-size: 1rem; }
     footer p { max-width: 40rem; margin-top: 0.5rem; }
 
     @media (max-width: 24rem) {
@@ -141,6 +154,7 @@
     }
     @media (min-width: 40rem) {
       .items { grid-template-columns: 1fr 1fr; }
+      .app { grid-template-columns: 6rem 1fr; }
     }
     @media (min-width: 60rem) {
       .row, footer { grid-template-columns: 1fr 2fr; }
@@ -208,7 +222,20 @@
     <section class="row" id="apps">
       <h2>Apps</h2>
       <div>
-        <p class="intro">Alongside client work, I design and build my own apps for Apple platforms. The first releases are in development now.</p>
+        <p class="intro">Alongside client work, I design and build my own apps for Apple platforms. The first one is out now, with more on the way.</p>
+        <article class="app" id="scarlett-volume">
+          <img src="scarlett-volume.png" alt="" width="96" height="96">
+          <div>
+            <h3>Scarlett Volume</h3>
+            <p>Use your Mac's volume keys to control a Focusrite Scarlett 4th Gen audio interface. It lives in the menu bar and sets the interface's own output level, with mute, fine steps, and an on-screen dial.</p>
+            <p>Free and open source. Requires macOS 14 or later, on Apple Silicon or Intel. Tested with the 18i20; the 18i16 and 16i16 should also work.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/heyjones/scarlett-volume/releases/latest/download/Scarlett-Volume.dmg">Download for Mac</a>
+              <a href="https://github.com/heyjones/scarlett-volume#install">Install guide on GitHub</a>
+            </div>
+            <p class="note">The app isn't notarized by Apple yet, so macOS blocks it the first time you open it. The install guide shows how to allow it. Not affiliated with or endorsed by Focusrite.</p>
+          </div>
+        </article>
         <ul class="items">
           <li>
             <h3>iPhone &amp; iPad apps</h3>
@@ -216,7 +243,7 @@
             <span class="soon">Coming soon</span>
           </li>
           <li>
-            <h3>Mac apps</h3>
+            <h3>More Mac apps</h3>
             <p>Native utilities for macOS. Check back here for release announcements.</p>
             <span class="soon">Coming soon</span>
           </li>
@@ -250,6 +277,8 @@
     <section id="privacy">
       <h2>Privacy</h2>
       <p>This website does not use cookies, analytics, or tracking, and collects no personal information. Fonts are loaded from Google Fonts. If you email me, I use your message and address only to reply to you. Each app will have its own privacy policy published here when it is released.</p>
+      <h3>Scarlett Volume</h3>
+      <p>Scarlett Volume does not collect or send any data about you or your Mac. It talks only to your Scarlett over USB, and to GitHub once a day to check for a new version, which you can turn off in its menu. It needs Accessibility permission to catch the volume and mute keys, and does not log your keystrokes.</p>
     </section>
     <span>&copy; <span id="year">2026</span> Hey Jones!</span>
   </footer>
