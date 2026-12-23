@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Scarlett Volume: Mac volume keys for Focusrite Scarlett 4th Gen</title>
+  <meta name="description" content="Free Mac menu bar app that makes your keyboard's volume and mute keys control a Focusrite Scarlett 18i20, 18i16 or 16i16 4th Gen audio interface.">
+  <link rel="canonical" href="https://heyjones.com/scarlett-volume/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hey Jones!">
+  <meta property="og:title" content="Scarlett Volume: Mac volume keys for Focusrite Scarlett 4th Gen">
+  <meta property="og:description" content="Free Mac menu bar app that makes your volume keys control your Scarlett.">
+  <meta property="og:url" content="https://heyjones.com/scarlett-volume/">
+  <meta property="og:image" content="https://heyjones.com/scarlett-volume/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/scarlett-volume/icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
+  <link rel="stylesheet" href="/brand.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Scarlett Volume",
+    "description": "Mac menu bar app that makes the keyboard's volume and mute keys control a Focusrite Scarlett 4th Gen audio interface.",
+    "url": "https://heyjones.com/scarlett-volume/",
+    "image": "https://heyjones.com/scarlett-volume/icon.png",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 14 or later",
+    "downloadUrl": "https://github.com/heyjones/scarlett-volume/releases/latest",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Chris Jones", "url": "https://heyjones.com/" }
+  }
+  </script>
+  <style>
+    /* Colours from the app: its graphite artwork at night, its light overlay by day. */
+    :root {
+      color-scheme: light dark;
+      --bar: #fff;
+      --top: #dfdfe3;
+      --bottom: #f3f3f5;
+      --ink: #000;
+      --soft: #4c4d52;
+      --tile: #ebebeb;
+      --key: #fbfbfc;
+      --edge: rgb(0 0 0 / 0.14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bar: #000;
+        --top: #2b2e33;
+        --bottom: #121316;
+        --ink: #fff;
+        --soft: #b9babd;
+        --tile: #28292c;
+        --key: #222427;
+        --edge: rgb(255 255 255 / 0.12);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; background: var(--bottom); }
+    body {
+      margin: 0;
+      background: var(--bar);
+      color: var(--ink);
+      font: 400 1.0625rem/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+    h1, h2, h3, p, ol { margin: 0; }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    main p, main li { color: var(--soft); }
+
+    main { background: linear-gradient(var(--top), var(--bottom) 60rem); }
+    h1 { font-size: clamp(2.375rem, 5.6vw, 4.25rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+    h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+    h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    h3 + p { margin-top: 0.375rem; }
+    p + p { margin-top: 1rem; }
+
+    .hero { display: grid; gap: 3.5rem; align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
+    main .app { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1.75rem; color: var(--ink); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+    .app img { width: 3.5rem; height: 3.5rem; border-radius: 22.5%; box-shadow: 0 0 0 1px var(--edge); }
+    .lede { max-width: 34rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.45; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem 1.5rem; margin-top: 2rem; }
+    .button { padding: 0.8125rem 1.625rem; border-radius: 0.875rem; background: var(--ink); color: var(--bar); font-weight: 600; text-decoration: none; }
+    .button:hover { text-decoration: underline; }
+    .small { margin-top: 1.25rem; font-size: 0.9375rem; }
+
+    .demo { display: grid; justify-items: center; gap: 1.75rem; }
+    .tile { position: relative; width: min(20rem, 72vw); aspect-ratio: 1; border: 1px solid var(--edge); border-radius: 19.6%; background: var(--tile); box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 0.2); }
+    .tile canvas { position: absolute; inset: 17.85%; width: 64.3%; height: 64.3%; }
+    .tile span { position: absolute; inset: auto 0 21.5%; text-align: center; font-size: 1.5rem; font-weight: 500; line-height: 1; opacity: 0.4; }
+    .keys { display: flex; gap: 0.875rem; }
+    .keys button { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; padding: 0; border: 1px solid var(--edge); border-radius: 1rem; background: var(--key); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+    .keys button:active { transform: scale(0.95); background: var(--edge); }
+    .keys svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .keys .solid { fill: currentColor; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    .band { display: grid; gap: 1.75rem 3rem; padding-block: clamp(2.75rem, 6vw, 5rem); }
+    .grid { display: grid; gap: 2rem 3rem; }
+    .prose { max-width: 42rem; }
+    .dials { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(0.75rem, 3vw, 2rem); margin-top: 2.5rem; }
+    .dials div { display: grid; justify-items: center; gap: 0.5rem; color: var(--soft); font-size: 0.9375rem; }
+    .dials canvas { width: clamp(2.75rem, 12vw, 3.5rem); height: clamp(2.75rem, 12vw, 3.5rem); color: var(--ink); }
+    table { width: 100%; max-width: 42rem; border-collapse: collapse; text-align: left; }
+    th, td { padding: 0.875rem 1rem 0.875rem 0; border-bottom: 1px solid var(--edge); vertical-align: top; }
+    thead th { padding-top: 0; }
+    td { color: var(--soft); }
+    th { font-weight: 600; }
+    table + p, ol + p { margin-top: 1.25rem; }
+    ol { display: grid; gap: 1rem; padding-left: 1.5rem; }
+    ol li { padding-left: 0.375rem; }
+    strong { color: var(--ink); font-weight: 600; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 2rem 3rem; border-top: 1px solid var(--edge); color: var(--soft); font-size: 0.9375rem; }
+
+    @media (min-width: 40rem) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 60rem) {
+      .hero { grid-template-columns: 1.35fr 1fr; }
+      .band { grid-template-columns: 1fr 2fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="brand wrap">
+    <a class="name" href="/"><img src="/heyjones.png" alt="" width="48" height="48">Hey Jones!</a>
+    <ul class="social">
+        <li class="social-item">
+          <a href="https://github.com/heyjones" class="social-link" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 1792" class="social-icon" aria-hidden="true">
+              <path d="M704 1216q0 40-12.5 82t-43 76-72.5 34-72.5-34-43-76-12.5-82 12.5-82 43-76 72.5-34 72.5 34 43 76 12.5 82zm640 0q0 40-12.5 82t-43 76-72.5 34-72.5-34-43-76-12.5-82 12.5-82 43-76 72.5-34 72.5 34 43 76 12.5 82zm160 0q0-120-69-204t-187-84q-41 0-195 21-71 11-157 11t-157-11q-152-21-195-21-118 0-187 84t-69 204q0 88 32 153.5t81 103 122 60 140 29.5 149 7h168q82 0 149-7t140-29.5 122-60 81-103 32-153.5zm224-176q0 207-61 331-38 77-105.5 133t-141 86-170 47.5-171.5 22-167 4.5q-78 0-142-3t-147.5-12.5-152.5-30-137-51.5-121-81-86-115q-62-123-62-331 0-237 136-396-27-82-27-170 0-116 51-218 108 0 190 39.5T603 419q147-35 309-35 148 0 280 32 105-82 187-121t189-39q51 102 51 218 0 87-27 168 136 160 136 398z"/>
+            </svg>
+          </a>
+        </li>
+        <li class="social-item">
+          <a href="https://twitter.com/heyjones" class="social-link" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 1792" class="social-icon" aria-hidden="true">
+              <path d="M1684 408q-67 98-162 167 1 14 1 42 0 130-38 259.5T1369.5 1125 1185 1335.5t-258 146-323 54.5q-271 0-496-145 35 4 78 4 225 0 401-138-105-2-188-64.5T285 1033q33 5 61 5 43 0 85-11-112-23-185.5-111.5T172 710v-4q68 38 146 41-66-44-105-115t-39-154q0-88 44-163 121 149 294.5 238.5T884 653q-8-38-8-74 0-134 94.5-228.5T1199 256q140 0 236 102 109-21 205-78-37 115-142 178 93-10 186-50z"/>
+            </svg>
+          </a>
+        </li>
+        <li class="social-item">
+          <a href="https://www.linkedin.com/in/heyjones" class="social-link" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 1792" class="social-icon" aria-hidden="true">
+              <path d="M477 625v991H147V625h330zm21-306q1 73-50.5 122T312 490h-2q-82 0-132-49t-50-122q0-74 51.5-122.5T314 148t133 48.5T498 319zm1166 729v568h-329v-530q0-105-40.5-164.5T1168 862q-63 0-105.5 34.5T999 982q-11 30-11 81v553H659q2-399 2-647t-1-296l-1-48h329v144h-2q20-32 41-56t56.5-52 87-43.5T1285 602q171 0 275 113.5t104 332.5z"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <p class="app"><img src="/scarlett-volume/icon.png" alt="" width="56" height="56">Scarlett Volume</p>
+          <h1>Mac volume keys for your Focusrite Scarlett</h1>
+          <p class="lede">A small menu bar app that makes the volume and mute keys on your keyboard control a Scarlett 4th Gen interface, just as they control your Mac's speakers.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/heyjones/scarlett-volume/releases/latest/download/Scarlett-Volume.dmg">Download for Mac</a>
+            <a href="https://github.com/heyjones/scarlett-volume">View on GitHub</a>
+          </div>
+          <p class="small">Free and open source. Requires macOS 14 or later, on Apple Silicon or Intel.</p>
+        </div>
+        <div class="demo">
+          <div class="tile"><canvas id="dial" aria-hidden="true"></canvas><span aria-hidden="true">18i20</span></div>
+          <div class="keys" role="group" aria-label="Try the volume keys">
+            <button type="button" id="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M6 9.5h3L14 5v14l-5-4.5H6z"/><path d="M4 4l16 16"/></svg></button>
+            <button type="button" id="down" aria-label="Volume down"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M5 9.5h3L13 5v14l-5-4.5H5z"/><path d="M16.5 9.5a4 4 0 0 1 0 5"/></svg></button>
+            <button type="button" id="up" aria-label="Volume up"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M2 9.5h3L10 5v14l-5-4.5H2z"/><path d="M13.5 9.5a4 4 0 0 1 0 5M16.5 7.5a7.5 7.5 0 0 1 0 9M19.5 5.5a11 11 0 0 1 0 13"/></svg></button>
+          </div>
+          <span class="sr" id="status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="band" id="why">
+        <h2>Why the volume keys do nothing</h2>
+        <div class="prose">
+          <p>When a Scarlett is your Mac's sound output, macOS has no way to change its level. The volume keys do nothing, and you have to reach for the Output knob.</p>
+          <p>Scarlett Volume catches the keys and sends the new level to the interface over USB. It sets the Scarlett's own hardware output level, the same one the knob on the front panel sets, so you can use whichever is closer.</p>
+        </div>
+      </section>
+
+      <section class="band" id="features">
+        <h2>What it does</h2>
+        <div>
+          <div class="grid">
+            <div><h3>Volume keys</h3><p>16 steps of 4 dB, like the macOS volume steps. Hold Shift and Option for 64 fine steps of 1 dB.</p></div>
+            <div><h3>Mute key</h3><p>Turns the Scarlett's own mute on and off, the same as the Mute button on the front panel.</p></div>
+            <div><h3>On-screen dial</h3><p>Drawn like the Scarlett's Output knob, with a light that fades as it reaches the current level.</p></div>
+            <div><h3>Volume slider</h3><p>Click the dial in the menu bar to set any level in 1 dB steps.</p></div>
+            <div><h3>Only when needed</h3><p>Switch to headphones, AirPods or another output, and the keys go back to working normally.</p></div>
+            <div><h3>No Focusrite Control 2</h3><p>You don't need Focusrite's software for any of this.</p></div>
+          </div>
+          <div class="dials" role="img" aria-label="The menu bar dial when off, at 25%, at 50%, at 100% and muted">
+            <div><canvas data-level="0"></canvas>Off</div>
+            <div><canvas data-level="0.25"></canvas>25%</div>
+            <div><canvas data-level="0.5"></canvas>50%</div>
+            <div><canvas data-level="1"></canvas>100%</div>
+            <div><canvas data-level="0.5" data-muted></canvas>Muted</div>
+          </div>
+          <p class="small">The same dial sits in your menu bar, so you can see the level at a glance.</p>
+        </div>
+      </section>
+
+      <section class="band" id="compatibility">
+        <h2>Which Scarletts work</h2>
+        <div class="prose">
+          <table>
+            <thead><tr><th scope="col">Interface</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Scarlett 18i20 4th Gen</th><td>Works, tested</td></tr>
+              <tr><th scope="row">Scarlett 18i16 4th Gen</th><td>Should work, not yet tested</td></tr>
+              <tr><th scope="row">Scarlett 16i16 4th Gen</th><td>Should work, not yet tested</td></tr>
+              <tr><th scope="row">Solo, 2i2 and 4i4 4th Gen</th><td>Not supported</td></tr>
+              <tr><th scope="row">1st, 2nd and 3rd Gen</th><td>Not supported</td></tr>
+            </tbody>
+          </table>
+          <p>Have an 18i16 or 16i16? Please <a href="https://github.com/heyjones/scarlett-volume/issues/new?template=model-report.yml">send a model report</a> and say how it went.</p>
+        </div>
+      </section>
+
+      <section class="band" id="install">
+        <h2>How to install it</h2>
+        <div class="prose">
+          <ol>
+            <li><a href="https://github.com/heyjones/scarlett-volume/releases/latest/download/Scarlett-Volume.dmg">Download Scarlett-Volume.dmg</a>, open it, and drag <strong>Scarlett Volume</strong> into <strong>Applications</strong>.</li>
+            <li>Open the app. macOS blocks it the first time because it isn't notarized by Apple. Click <strong>Done</strong> on the warning.</li>
+            <li>In <strong>System Settings</strong>, open <strong>Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong> next to Scarlett Volume.</li>
+            <li>When asked, allow <strong>Accessibility</strong> access. The app needs it to catch the volume keys.</li>
+            <li>Make sure the Scarlett is your sound output, then press a volume key.</li>
+          </ol>
+          <p>To start it with your Mac, choose <strong>Open at Login</strong> from its menu.</p>
+        </div>
+      </section>
+
+      <section class="band" id="questions">
+        <h2>Common questions</h2>
+        <div class="grid">
+          <div><h3>Does it work with the Scarlett 2i2, Solo or 4i4?</h3><p>No. Those 4th Gen models use a different control protocol.</p></div>
+          <div><h3>Does it work with older Scarletts?</h3><p>No. They use a different protocol too, and many of their monitor knobs are analogue, so software can't change them.</p></div>
+          <div><h3>Can I keep Focusrite Control 2 open?</h3><p>Quit it when you want to use the volume keys. While it's open, it keeps the Scarlett's control connection to itself.</p></div>
+          <div><h3>Does the macOS Sound slider work?</h3><p>No, the slider in the Sound menu and Control Center still can't change the Scarlett. Use the keys or this app's slider.</p></div>
+          <div><h3>How do I update it?</h3><p>The app's menu tells you when there's a new version. Quit the app, download the new one, and replace the old copy in Applications.</p></div>
+          <div><h3>What if the keys stop working after an update?</h3><p>In Privacy &amp; Security, open Accessibility, remove Scarlett Volume, and add it again.</p></div>
+        </div>
+      </section>
+
+      <section class="band" id="support">
+        <h2>Support</h2>
+        <div class="prose">
+          <p>Need a hand? Email me and I'll get back to you personally. Please include the app version, your Scarlett model, your macOS version and what happened. You can also <a href="https://github.com/heyjones/scarlett-volume/issues">report a problem on GitHub</a>.</p>
+          <div class="actions"><a class="button" href="/#support">Get support</a></div>
+        </div>
+      </section>
+
+      <section class="band" id="privacy">
+        <h2>Privacy</h2>
+        <div class="prose">
+          <p>Scarlett Volume does not collect or send any data about you or your Mac. It talks only to your Scarlett over USB, and to GitHub once a day to check for a new version. You can turn that check off in its menu.</p>
+          <p>It needs Accessibility permission to catch the volume and mute keys. It looks only at those keys, only while a Scarlett is your sound output, and does not log your keystrokes.</p>
+        </div>
+      </section>
+
+      <footer>
+        <span>Not affiliated with or endorsed by Focusrite. Focusrite and Scarlett are trademarks of Focusrite Audio Engineering Ltd.</span>
+        <a href="/">More from Hey Jones!</a>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+  {
+    // A port of the app's own dial drawing (Sources/Dial.swift).
+    const rad = d => d * Math.PI / 180;
+    const draw = (cv, level, muted) => {
+      const size = cv.clientWidth * (window.devicePixelRatio || 1);
+      cv.width = cv.height = size;
+      const g = cv.getContext('2d'), c = size / 2, line = c * 0.17, k = c * 0.42;
+      const rgb = getComputedStyle(cv).color.match(/[\d.]+/g).slice(0, 3).join(',');
+      const solid = `rgb(${rgb})`, faint = `rgba(${rgb},0.15)`;
+      const shown = muted ? 0 : level;
+      g.lineWidth = line;
+      g.lineCap = 'round';
+      g.strokeStyle = faint;
+      if (shown > 0 && g.createConicGradient) {
+        const grad = g.createConicGradient(rad(135), c, c);
+        [[0, solid], [0.75 * shown, faint], [0.8, faint], [0.95, solid], [1, solid]].forEach(s => grad.addColorStop(...s));
+        g.strokeStyle = grad;
+      }
+      g.beginPath(); g.arc(c, c, c * 0.84, rad(135), rad(405)); g.stroke();
+      g.strokeStyle = solid;
+      g.beginPath(); g.arc(c, c, k, 0, 2 * Math.PI); g.stroke();
+      if (muted) {
+        g.beginPath(); g.moveTo(c - k * 0.7, c + k * 0.7); g.lineTo(c + k * 0.7, c - k * 0.7); g.stroke();
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    let step = 10, muted = false;
+    const render = () => {
+      draw($('dial'), step / 16, muted);
+      document.querySelectorAll('canvas[data-level]').forEach(c => draw(c, +c.dataset.level, 'muted' in c.dataset));
+    };
+    const press = change => {
+      change();
+      draw($('dial'), step / 16, muted);
+      $('mute').setAttribute('aria-pressed', muted);
+      $('status').textContent = muted ? 'Muted' : `Volume ${step} of 16`;
+    };
+    $('up').onclick = () => press(() => { step = Math.min(16, step + 1); muted = false; });
+    $('down').onclick = () => press(() => { step = Math.max(0, step - 1); if (!step) muted = true; });
+    $('mute').onclick = () => press(() => { muted = !muted; if (!muted && !step) step = 1; });
+    render();
+    addEventListener('resize', render);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+  }
+  </script>
+</body>
+</html>
