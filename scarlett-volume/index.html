@@ -31,6 +31,8 @@
     "image": "https://heyjones.com/scarlett-volume/icon.png",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later",
+    "softwareVersion": "1.1.1",
+    "releaseNotes": "https://github.com/heyjones/scarlett-volume/blob/main/CHANGELOG.md",
     "downloadUrl": "https://github.com/heyjones/scarlett-volume/releases/latest",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -168,7 +170,7 @@
             <a class="button" href="https://github.com/heyjones/scarlett-volume/releases/latest/download/Scarlett-Volume.dmg">Download for Mac</a>
             <a href="https://github.com/heyjones/scarlett-volume">View on GitHub</a>
           </div>
-          <p class="small">Free and open source. Requires macOS 14 or later, on Apple Silicon or Intel.</p>
+          <p class="small">Version 1.1.1 (<a href="https://github.com/heyjones/scarlett-volume/blob/main/CHANGELOG.md">what's new</a>). Free and open source. Requires macOS 14 or later, on Apple Silicon or Intel.</p>
         </div>
         <div class="demo">
           <div class="tile"><canvas id="dial" aria-hidden="true"></canvas><span aria-hidden="true">18i20</span></div>
@@ -195,9 +197,11 @@
           <div class="grid">
             <div><h3>Volume keys</h3><p>16 steps of 4 dB, like the macOS volume steps. Hold Shift and Option for 64 fine steps of 1 dB.</p></div>
             <div><h3>Mute key</h3><p>Turns the Scarlett's own mute on and off, the same as the Mute button on the front panel.</p></div>
-            <div><h3>On-screen dial</h3><p>Drawn like the Scarlett's Output knob, with a light that fades as it reaches the current level.</p></div>
-            <div><h3>Volume slider</h3><p>Click the dial in the menu bar to set any level in 1 dB steps.</p></div>
-            <div><h3>Only when needed</h3><p>Switch to headphones, AirPods or another output, and the keys go back to working normally.</p></div>
+            <div><h3>Headphones</h3><p>Hold Control for Headphones 1 or Command for Headphones 2 while you press the volume or mute keys.</p></div>
+            <div><h3>Dim</h3><p>Press Control, Command and Mute to turn the Scarlett's own Dim on and off, to lower the monitors for a moment. It's in the menu too.</p></div>
+            <div><h3>On-screen dial</h3><p>Drawn like the Scarlett's Output knob, with a light that fades as it reaches the current level. It shows a 1 or 2 when you change a headphone output.</p></div>
+            <div><h3>Volume sliders</h3><p>Click the dial in the menu bar to set the main output and each headphone output to any level in 1 dB steps.</p></div>
+            <div><h3>Only when needed</h3><p>Switch to headphones, AirPods, another output or a Scarlett this app doesn't support, and the keys go back to working normally.</p></div>
             <div><h3>No Focusrite Control 2</h3><p>You don't need Focusrite's software for any of this.</p></div>
           </div>
           <div class="dials" role="img" aria-label="The menu bar dial when off, at 25%, at 50%, at 100% and muted">
@@ -207,7 +211,7 @@
             <div><canvas data-level="1"></canvas>100%</div>
             <div><canvas data-level="0.5" data-muted></canvas>Muted</div>
           </div>
-          <p class="small">The same dial sits in your menu bar, so you can see the level at a glance.</p>
+          <p class="small">The same dial sits in your menu bar, so you can see the main output's level at a glance.</p>
         </div>
       </section>
 
@@ -224,7 +228,7 @@
               <tr><th scope="row">1st, 2nd and 3rd Gen</th><td>Not supported</td></tr>
             </tbody>
           </table>
-          <p>Have an 18i16 or 16i16? Please <a href="https://github.com/heyjones/scarlett-volume/issues/new?template=model-report.yml">send a model report</a> and say how it went.</p>
+          <p>Headphones and Dim have been tested on the 18i20 only. Have an 18i16 or 16i16? Please <a href="https://github.com/heyjones/scarlett-volume/issues/new?template=model-report.yml">send a model report</a> and say how it went.</p>
         </div>
       </section>
 
@@ -233,9 +237,8 @@
         <div class="prose">
           <ol>
             <li><a href="https://github.com/heyjones/scarlett-volume/releases/latest/download/Scarlett-Volume.dmg">Download Scarlett-Volume.dmg</a>, open it, and drag <strong>Scarlett Volume</strong> into <strong>Applications</strong>.</li>
-            <li>Open the app. macOS blocks it the first time because it isn't notarized by Apple. Click <strong>Done</strong> on the warning.</li>
-            <li>In <strong>System Settings</strong>, open <strong>Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong> next to Scarlett Volume.</li>
-            <li>When asked, allow <strong>Accessibility</strong> access. The app needs it to catch the volume keys.</li>
+            <li>Open the app, and click <strong>Open</strong> if macOS asks whether you're sure. It's signed and notarized by Apple.</li>
+            <li>When asked, allow <strong>Accessibility</strong> access: in <strong>System Settings</strong>, open <strong>Privacy &amp; Security</strong>, then <strong>Accessibility</strong>, and switch on <strong>Scarlett Volume</strong>. The app needs it to catch the volume keys.</li>
             <li>Make sure the Scarlett is your sound output, then press a volume key.</li>
           </ol>
           <p>To start it with your Mac, choose <strong>Open at Login</strong> from its menu.</p>
@@ -245,12 +248,12 @@
       <section class="band" id="questions">
         <h2>Common questions</h2>
         <div class="grid">
-          <div><h3>Does it work with the Scarlett 2i2, Solo or 4i4?</h3><p>No. Those 4th Gen models use a different control protocol.</p></div>
+          <div><h3>Does it work with the Scarlett 2i2, Solo or 4i4?</h3><p>No. Those 4th Gen models use a different control protocol. With one as your sound output, the app leaves the volume keys to macOS.</p></div>
           <div><h3>Does it work with older Scarletts?</h3><p>No. They use a different protocol too, and many of their monitor knobs are analogue, so software can't change them.</p></div>
           <div><h3>Can I keep Focusrite Control 2 open?</h3><p>Quit it when you want to use the volume keys. While it's open, it keeps the Scarlett's control connection to itself.</p></div>
           <div><h3>Does the macOS Sound slider work?</h3><p>No, the slider in the Sound menu and Control Center still can't change the Scarlett. Use the keys or this app's slider.</p></div>
-          <div><h3>How do I update it?</h3><p>The app's menu tells you when there's a new version. Quit the app, download the new one, and replace the old copy in Applications.</p></div>
-          <div><h3>What if the keys stop working after an update?</h3><p>In Privacy &amp; Security, open Accessibility, remove Scarlett Volume, and add it again.</p></div>
+          <div><h3>How do I update it?</h3><p>The app's menu tells you when there's a new version. Quit the app, download the new one, and replace the old copy in Applications. Your Accessibility permission carries over, except when updating from 1.0.0.</p></div>
+          <div><h3>What if the keys stop working after an update?</h3><p>In Privacy &amp; Security, open Accessibility, remove Scarlett Volume, and add it again. Updating from 1.0.0 always needs this once, because later versions are signed with a different certificate.</p></div>
         </div>
       </section>
 
@@ -266,7 +269,7 @@
         <h2>Privacy</h2>
         <div class="prose">
           <p>Scarlett Volume does not collect or send any data about you or your Mac. It talks only to your Scarlett over USB, and to GitHub once a day to check for a new version. You can turn that check off in its menu.</p>
-          <p>It needs Accessibility permission to catch the volume and mute keys. It looks only at those keys, only while a Scarlett is your sound output, and does not log your keystrokes.</p>
+          <p>It needs Accessibility permission to catch the volume and mute keys. It looks only at those keys, only while a supported Scarlett is your sound output, and does not log your keystrokes.</p>
         </div>
       </section>
 
@@ -281,7 +284,8 @@
   {
     // A port of the app's own dial drawing (Sources/Dial.swift).
     const rad = d => d * Math.PI / 180;
-    const draw = (cv, level, muted) => {
+    // The on-screen dial fades when muted; the menu-bar dial crosses out its knob.
+    const draw = (cv, level, muted, faded = false) => {
       const size = cv.clientWidth * (window.devicePixelRatio || 1);
       cv.width = cv.height = size;
       const g = cv.getContext('2d'), c = size / 2, line = c * 0.17, k = c * 0.42;
@@ -290,6 +294,11 @@
       const shown = muted ? 0 : level;
       g.lineWidth = line;
       g.lineCap = 'round';
+      if (muted && faded) {
+        g.strokeStyle = `rgba(${rgb},0.4)`;
+        g.beginPath(); g.arc(c, c, k, 0, 2 * Math.PI); g.stroke();
+        return;
+      }
       g.strokeStyle = faint;
       if (shown > 0 && g.createConicGradient) {
         const grad = g.createConicGradient(rad(135), c, c);
@@ -307,12 +316,12 @@
     const $ = id => document.getElementById(id);
     let step = 10, muted = false;
     const render = () => {
-      draw($('dial'), step / 16, muted);
+      draw($('dial'), step / 16, muted, true);
       document.querySelectorAll('canvas[data-level]').forEach(c => draw(c, +c.dataset.level, 'muted' in c.dataset));
     };
     const press = change => {
       change();
-      draw($('dial'), step / 16, muted);
+      draw($('dial'), step / 16, muted, true);
       $('mute').setAttribute('aria-pressed', muted);
       $('status').textContent = muted ? 'Muted' : `Volume ${step} of 16`;
     };
